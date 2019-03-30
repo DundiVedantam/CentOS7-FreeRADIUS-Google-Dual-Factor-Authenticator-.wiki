@@ -183,10 +183,10 @@ Update your CentOS 7 and install Deployment Tool. You can run this commands to u
 
 **step17: Use radtest from radiusd-util package using the local unix account, tom.**
 
-   radtest  username  userpassword with scratchcode hostname.com  port sharedsecret
-   (scratchcode google-authenticator generated codes)
+     radtest  username  userpassword with scratchcode hostname.com  port sharedsecret
+     (scratchcode google-authenticator generated codes)
 
-   exanple:
-	radtest tom tom60469537  localhost 18120 testing123
+     exanple:
+	 radtest tom tom60469537  localhost 18120 testing123
 
-    Note:- password+google-authenticator generated code
+      Note:- password+google-authenticator generated code
