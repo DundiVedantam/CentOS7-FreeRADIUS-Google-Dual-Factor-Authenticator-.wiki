@@ -156,7 +156,7 @@ Update your CentOS 7 and install Deployment Tool. You can run this commands to u
       95985887
       80580778
       52386153
-    52951956
+      52951956
 
    Do you want me to update your "/home/tom/.google_authenticator" file (y/n) y
 
@@ -178,7 +178,8 @@ Update your CentOS 7 and install Deployment Tool. You can run this commands to u
 
 **step16: change permissions  to .google-athenticator** 
 
-   chmod 0600 /home/tom/.google-authenticator
+
+    chmod 0600 /home/tom/.google-authenticator
 
 
 **step17: Use radtest from radiusd-util package using the local unix account, tom.**
