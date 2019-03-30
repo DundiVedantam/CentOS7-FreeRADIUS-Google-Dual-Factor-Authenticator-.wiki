@@ -21,7 +21,8 @@ Before installations, I recommend setting it in permissive mode:-
 
      vi /etc/selinix/config
      Update SELINUX = enforcing to permissive
-
+   
+    
 
 **step2: Prerequisites**
 
