@@ -67,10 +67,13 @@ Update your CentOS 7 and install Deployment Tool. You can run this commands to u
         pam
 
 **step6: Enable pam module**
+
 	ln -s /etc/raddb/mods-available/pam /etc/raddb/mods-enabled/pam
 
 
 **step7: Configure RADIUS Client/Agent, edit clients.conf and add following line.**
+
+
       sudo vi /etc/raddb/clients.conf
       remove # before ipv4addr = *.
 
@@ -100,9 +103,11 @@ Update your CentOS 7 and install Deployment Tool. You can run this commands to u
      sudo radiusd -X
 
 **step11: start and enable freeradius to start at boot up.**
-     systemctl start radiusd.service
-     systemctl enable radiusd.service
-     systemctl status radiusd.service
+
+
+    systemctl start radiusd.service
+    systemctl enable radiusd.service
+    systemctl status radiusd.service
 
 **step12: Installing Google's PAM**
 
