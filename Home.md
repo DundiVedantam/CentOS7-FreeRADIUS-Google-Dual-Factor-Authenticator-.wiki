@@ -139,7 +139,7 @@ Update your CentOS 7 and install Deployment Tool. You can run this commands to u
 	adduser tom
 	passwd tom
 
-**step15: change User **
+**step15: change User**
 
      cd /home/tom/
      su tom
