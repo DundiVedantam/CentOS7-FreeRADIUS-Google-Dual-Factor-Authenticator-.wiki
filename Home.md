@@ -5,23 +5,25 @@
 
 
 
-Introduction
+# **Introduction**
 
-	Google Authenticator : authentication factor is a single piece of information used to to prove you have the rights to perform an action, like logging into a system. An authentication channel is the way an authentication system delivers a factor to the user or requires the user to reply. Passwords and security tokens are examples of authentication factors; computers and phones are examples of channels.
+	
+
+Google Authenticator : authentication factor is a single piece of information used to to prove you have the rights to perform an action, like logging into a system. An authentication channel is the way an authentication system delivers a factor to the user or requires the user to reply. Passwords and security tokens are examples of authentication factors; computers and phones are examples of channels.
 
 
 FreeRADIUS is a popular open source radius server.  Radius is a standardized authentication system that can be used to authenticate many different devices including VPNs, Routers, Switches, Computers, and much more.  For more information on FreeRADIUS see http://freeradius.org/.
 
 
-step1: SELINUX Setting
+**step1: SELINUX Setting**
 
 Before installations, I recommend setting it in permissive mode:-
 
-vi /etc/selinix/config
-Update SELINUX = enforcing to permissive
+     vi /etc/selinix/config
+     Update SELINUX = enforcing to permissive
 
 
-step2: Prerequisites
+**step2: Prerequisites**
 
 Update your CentOS 7 and install Deployment Tool. You can run this commands to update your CentOS and for Deployment Tool installation.
 
@@ -29,12 +31,12 @@ yum -y update
 yum groupinstall "Development Tools" -y
 
 
-step3: Installing FreeRADIUS
+**step3: Installing FreeRADIUS**
 
 yum install freeradius freeradius-utils
 
 
-step4: Change user and group under which raddb would run from radiusd to root.
+**step4: Change user and group under which raddb would run from radiusd to root.**
 
 sudo vi /etc/raddb/radiusd.conf
 
@@ -51,7 +53,7 @@ user = root
 group = root
 
 
-step5: Locate pam remove # placed before it. This is to enable pam in default site.
+**step5: Locate pam remove # placed before it. This is to enable pam in default site.**
 
 sudo vi /etc/raddb/sites-enabled/default
 Locate pam
@@ -66,16 +68,16 @@ Update
 
 
 
-step6: Enable pam module
+**step6: Enable pam module**
 	ln -s /etc/raddb/mods-available/pam /etc/raddb/mods-enabled/pam
 
 
-step7: Configure RADIUS Client/Agent, edit clients.conf and add following line.
+**step7: Configure RADIUS Client/Agent, edit clients.conf and add following line.**
 	sudo vi /etc/raddb/clients.conf
 	remove # before ipv4addr = *.
 
 
-step8 : Configure ‘users’
+**step8 : Configure ‘users’**
 vi /etc/raddb/users
 Locate the following
 
@@ -90,7 +92,7 @@ Reply-Message = "Your account has been disabled."
 DEFAULT Auth-Type := PAM
 
 
-step9: Execute following commands to open firewall port for RAIDUS service.
+**step9: Execute following commands to open firewall port for RAIDUS service.**
 
 sudo firewall-cmd --get-services | grep radius
 sudo firewall-cmd --permanent --zone=public --add-service=radius
@@ -98,18 +100,18 @@ sudo firewall-cmd --reload
 sudo firewall-cmd --list-service --zone=public
 
 
-step10: Execute radiusd in debug mode to verify authentication
+**step10: Execute radiusd in debug mode to verify authentication**
 
 sudo radiusd -X
 
-step11: start and enable freeradius to start at boot up.
+**step11: start and enable freeradius to start at boot up.**
 systemctl start radiusd.service
 systemctl enable radiusd.service
 systemctl status radiusd.service
 
 
 
-step12: Installing Google's PAM
+**step12: Installing Google's PAM**
 
 sudo yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
 sudo yum install google-authenticator
@@ -117,7 +119,7 @@ sudo yum install google-authenticator
 
 
 
-step13: Edit /etc/pam.d/radiusd
+**step13: Edit /etc/pam.d/radiusd**
 
 (comment all lines)
 #@include common-auth                                                                                                        
@@ -132,7 +134,7 @@ account required pam_permit.so
 
 
 
-step14: Add a user to the system
+**step14: Add a user to the system**
 
 useradd <username>
 
@@ -143,7 +145,7 @@ example:
 	passwd tom
 
 
-step15: change User 
+**step15: change User **
 
 cd /home/tom/
 su tom
@@ -181,15 +183,12 @@ By default, this limits attackers to no more than 3 login attempts every 30s.
 Do you want to enable rate-limiting (y/n) y
 
 
-
-
-step16: change permissions  to .google-athenticator 
+**step16: change permissions  to .google-athenticator** 
 
 chmod 0600 /home/tom/.google-authenticator
 
 
-
-step17: Use radtest from radiusd-util package using the local unix account, tom.
+**step17: Use radtest from radiusd-util package using the local unix account, tom.**
 
 
 radtest  username  userpassword with scratchcode hostname.com  port sharedsecret
