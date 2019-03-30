@@ -147,15 +147,15 @@ Update your CentOS 7 and install Deployment Tool. You can run this commands to u
    then run 
      google-authenticator
 
-   google authenticator create codes as below 
+     google authenticator create codes as below 
 
-   Your new secret key is: XQH7L6A7W6OK3JYS
-   Your verification code is 158428
-   Your emergency scratch codes are:
-    60469537
-    95985887
-    80580778
-    52386153
+     Your new secret key is: XQH7L6A7W6OK3JYS
+     Your verification code is 158428
+     Your emergency scratch codes are:
+      60469537
+      95985887
+      80580778
+      52386153
     52951956
 
    Do you want me to update your "/home/tom/.google_authenticator" file (y/n) y
